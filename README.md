@@ -52,6 +52,6 @@ The images in `src/assets/brand/` are resampled from the masters in the Vortex r
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with GitHub Pages. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once.
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with GitHub Pages. The workflow enables Pages with the GitHub Actions source on its first run; if that step is refused, set **Pages → Build and deployment → Source** to **GitHub Actions** in the repository settings once and re-run the workflow.
 
 `public/CNAME` pins the custom domain `vortexmediahub.io`; point the domain's DNS at GitHub Pages for it to resolve. To serve from a sub-path instead (for example a project page without a custom domain), remove the `CNAME` file and build with `SITE_BASE=/vortexmediahub.io/ npm run build`.
