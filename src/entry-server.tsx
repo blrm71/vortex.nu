@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App'
-import { pageMeta, pages } from './routes'
+import { moved, pageMeta, pages } from './routes'
 import { site } from './content/site'
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -16,4 +16,4 @@ export function render(url: string) {
 }
 
 export const routes = pages
-export { site }
+export { moved, site }

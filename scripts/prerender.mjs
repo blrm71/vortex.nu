@@ -5,6 +5,7 @@
 //                                 clean URLs without a rewrite rule
 //   dist/404.html              -> the "No signal" page, which GitHub Pages
 //                                 serves for unknown paths
+//   dist/<old route>/index.html -> a page that leads to where it moved
 //   dist/sitemap.xml
 //
 // The client bundle hydrates the markup, so the pages work before JavaScript
@@ -20,7 +21,7 @@ const ssrDir = path.join(root, 'dist-ssr')
 const entry = fs.readdirSync(ssrDir).find((f) => /^entry-server.*\.js$/.test(f))
 if (!entry) throw new Error('SSR build not found in dist-ssr')
 
-const { render, routes, site } = await import(pathToFileURL(path.join(ssrDir, entry)).href)
+const { render, routes, moved, site } = await import(pathToFileURL(path.join(ssrDir, entry)).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -54,6 +55,26 @@ for (const route of routes) {
   fs.mkdirSync(path.dirname(target), { recursive: true })
   fs.writeFileSync(target, out)
   written.push(file)
+}
+
+for (const [from, to] of Object.entries(moved)) {
+  const target = path.join(dist, from.replace(/^\//, ''), 'index.html')
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(
+    target,
+    `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>This page has moved</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=${to}" />
+    <link rel="canonical" href="${site.url}${to}" />
+  </head>
+  <body><p>This page has moved. <a href="${to}">Go there now</a>.</p></body>
+</html>
+`,
+  )
 }
 
 const urls = routes

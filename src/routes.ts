@@ -1,3 +1,4 @@
+import { apps } from './content/apps'
 import { site } from './content/site'
 
 export interface PageMeta {
@@ -12,36 +13,50 @@ export interface PageMeta {
 export const pages: PageMeta[] = [
   {
     path: '/',
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name}: ${site.tagline}`,
     description:
-      'Vortex plays your Plex libraries and IPTV channels in one native app for iPhone, iPad, Mac, Apple TV and Apple Vision Pro, with the character of a 1980s AV system and the usability of a modern app.',
+      'Four apps for the movies, shows, live TV, music and games you already have, on iPhone, iPad, Mac, Apple TV and Apple Vision Pro. Free to start, buy once, no account.',
   },
+  ...apps.map((app) => ({ path: app.path, title: app.name, description: app.description })),
   {
-    path: '/roadmap',
-    title: `Feature roadmap — ${site.name}`,
+    path: '/pricing',
+    title: 'Vortex pricing',
     description:
-      'The proposed Vortex product plan: harden Plex and IPTV, make Vortex Deck the flagship player, keep Multiview understandable, build Vortex Lounge and Vortex VCR, then expand deliberately.',
+      'Every Vortex app is free to start. Vortex Complete unlocks all of them with one payment, at early adopter pricing. There’s no subscription.',
   },
   {
     path: '/support',
-    title: `Support — ${site.name}`,
-    description:
-      'How to get help with Vortex, common questions about Plex and IPTV sources, iCloud sync, and the open-source software the app includes.',
+    title: 'Vortex support',
+    description: 'Get help with Vortex Media Hub, Stereo, Console and Mainframe, or email us.',
   },
   {
     path: '/privacy',
-    title: `Privacy policy — ${site.name}`,
-    description:
-      'Vortex does not collect any data about you. What stays on your devices, how iCloud sync works, which services the app connects to for you, and how to delete your data.',
+    title: 'Vortex privacy policy',
+    description: 'What each Vortex app keeps, who it talks to for you, and how to delete your data.',
+  },
+  {
+    path: '/source',
+    title: 'Vortex source code',
+    description: 'The open-source software inside the Vortex apps, its licenses and how to get the source code.',
+  },
+  {
+    path: '/console/achievements',
+    title: 'Achievements in Vortex Console',
+    description: 'How Vortex Console works with RetroAchievements, and what’s free and what’s part of Console Pro.',
   },
   {
     path: '/404',
-    title: `No signal — ${site.name}`,
-    description: 'The page you tuned to is not broadcasting.',
+    title: 'Page not found: Vortex',
+    description: 'There’s nothing at this address.',
     file: '404.html',
     indexable: false,
   },
 ]
+
+/** Old addresses, and where each now leads. */
+export const moved: Record<string, string> = {
+  '/roadmap': '/',
+}
 
 export function pageMeta(pathname: string): PageMeta {
   const clean = pathname.replace(/\/+$/, '') || '/'

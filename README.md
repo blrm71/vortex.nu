@@ -1,18 +1,38 @@
-# vortexmediahub.io
+# vortex.nu
 
-The website for **Vortex — Media Hub System**: a player for your own Plex servers and IPTV subscriptions on iPhone, iPad, Mac, Apple TV and Apple Vision Pro.
+The website for Vortex: four apps for the movies, shows, live TV, music and games people already have. Media Hub, Stereo and Console run on iPhone, iPad, Mac, Apple TV and Apple Vision Pro, and Mainframe runs on a Mac.
 
-The site is a React application built with Vite and prerendered to static HTML, so every page is complete before JavaScript loads and the whole thing hosts on GitHub Pages with no server. It loads nothing from third parties: fonts and artwork ship with the site, which matches the app's own privacy promise.
+The site is a React application built with Vite and prerendered to static HTML, so every page is complete before JavaScript loads and the whole thing hosts on GitHub Pages with no server. It loads nothing from third parties and sets no cookies: fonts and artwork ship with the site.
 
 ## Pages
 
-| Path        | Content                                                                 |
-| ----------- | ----------------------------------------------------------------------- |
-| `/`         | Overview: the product rules, the four experiences, the signal path, sources, platforms, the roadmap in brief, and the privacy promise. |
-| `/roadmap`  | The feature roadmap (v0.2, proposed 6 October 2026) rendered from structured content in `src/content/roadmap.ts`. |
-| `/support`  | Support page and common questions.                                      |
-| `/privacy`  | Privacy policy.                                                         |
-| `404.html`  | "No signal", served by GitHub Pages for unknown paths.                  |
+| Path                    | Content                                                                    |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `/`                     | The four apps, where to start, what they do together, the price in brief.   |
+| `/media-hub`            | Vortex Media Hub.                                                          |
+| `/stereo`               | Vortex Stereo.                                                             |
+| `/console`              | Vortex Console.                                                            |
+| `/mainframe`            | Vortex Mainframe.                                                          |
+| `/pricing`              | Free, Vortex Complete, each app's Pro and questions about buying.           |
+| `/support`              | How to get help, and questions for each app.                                |
+| `/privacy`              | The privacy policy for the apps and this site.                              |
+| `/source`               | Open-source software in the apps and how to get its source code.            |
+| `/console/achievements` | RetroAchievements in Console, with its free and Pro features.               |
+| `404.html`              | "No signal", served by GitHub Pages for unknown paths.                      |
+
+`/roadmap`, a page of the old site, leads to the home page.
+
+## Change the words
+
+Most of the site's words are data, so a change is one edit in one place:
+
+- `src/content/site.ts`: the tagline, the contact address and `status`, which says "In development" everywhere until launch.
+- `src/content/prices.ts`: every price, and the "Early adopter pricing" label.
+- `src/content/apps.ts`: each app's opening line, three features, free and Pro lists, full list and requirements.
+- `src/content/support.tsx`: the questions on the support page.
+- `src/pages/Privacy.tsx`: the privacy policy. Change its "Last updated" date with it.
+
+House style: US English, plain words, only what the apps do today, and no maker's logo, box art or game artwork. The feature pictures are drawings (`src/components/Pictures.tsx`) until there are screenshots to use.
 
 ## Develop
 
@@ -24,34 +44,34 @@ npm run build      # client build + SSR build + prerender into dist/
 npm run preview    # serve dist/ locally
 ```
 
-`npm run build` runs three steps: the client bundle, a server bundle of the same app, and `scripts/prerender.mjs`, which renders each route to `dist/<route>/index.html`, writes `dist/404.html` and `dist/sitemap.xml`, and removes the temporary server bundle.
+`npm run build` runs three steps: the client bundle, a server bundle of the same app, and `scripts/prerender.mjs`, which renders each route to `dist/<route>/index.html`, writes `dist/404.html`, a page for each moved address and `dist/sitemap.xml`, and removes the temporary server bundle.
 
 ## Structure
 
 ```
 index.html                 HTML template (prerender fills <!--app-head--> and <!--app-html-->)
-public/                    favicons, Open Graph image, manifest, robots.txt, CNAME
+public/                    favicons, share image, manifest, robots.txt, CNAME
 scripts/prerender.mjs      static rendering after the build
 src/
   entry-client.tsx         hydrates the prerendered markup (or renders fresh in dev)
   entry-server.tsx         renderToString for the prerender
   App.tsx                  routes, document title and scroll handling
-  routes.ts                page paths, titles and descriptions
+  routes.ts                page paths, titles, descriptions and moved addresses
   styles/site.css          design tokens and all styles
-  components/              nav, footer, emblem, headings, tables, glyphs, illustrations
-  pages/                   Home, Roadmap, Support, Privacy, NotFound
-  content/                 site facts and the roadmap as data
+  components/              navigation, footer, lists, drawings
+  pages/                   one file per page; AppPage draws all four apps
+  content/                 the words and prices as data
   assets/brand/            web-sized WebP exports of the brand artwork
 ```
 
 ## Brand
 
-Colours, type and layout follow the Vortex brand (edition v6) and the app's own design tokens: deep navy surfaces, smooth purple emphasis, a short red rule under titles, and the chrome wordmark kept as a small signature. Readable sans type (Inter) carries everything you read; a monospace face labels the equipment-style details; Michroma appears only on the four subbrand labels.
+The look is a hi-fi stack at dusk: deep navy faceplates, the violet swirl setting behind a thin red horizon, and chrome Vortex lettering. Michroma is for headings and prices, and Inter carries everything else. Each app keeps its own emblem and one accent color. The swirl turns once as the page opens and then only as you scroll, and stays still for anyone who asks for reduced motion.
 
-The images in `src/assets/brand/` are resampled from the masters in the Vortex repository under `Design-Exports/Vortex-Brand-v6` (marketing lockups, the visionOS depth layers, platform icon previews). Regenerate them from those masters rather than editing the WebP files.
+The images in `src/assets/brand/` are resampled from each app's brand masters. Regenerate them from the masters rather than editing the WebP files.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with GitHub Pages. GitHub Pages has to be enabled once, by hand, before the first deploy can succeed: in the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**, then re-run the workflow. (The workflow's own token is not allowed to create the Pages site.)
+`.github/workflows/deploy.yml` builds on every push to `main` and publishes `dist/` with GitHub Pages. In the repository settings, **Pages → Build and deployment → Source** has to be **GitHub Actions**. With "Deploy from a branch", GitHub also publishes this repository's source files over the built site.
 
-`public/CNAME` pins the custom domain `vortexmediahub.io`; point the domain's DNS at GitHub Pages for it to resolve. To serve from a sub-path instead (for example a project page without a custom domain), remove the `CNAME` file and build with `SITE_BASE=/vortexmediahub.io/ npm run build`.
+`public/CNAME` names the custom domain, `vortex.nu`. To serve from a sub-path instead, remove it and build with `SITE_BASE=/<path>/ npm run build`.

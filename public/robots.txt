@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vortexmediahub.io/sitemap.xml
+Sitemap: https://vortex.nu/sitemap.xml
